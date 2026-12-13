@@ -8,6 +8,7 @@ python3 tests/test_config_files.py /path/to/ArduinoJson/src
 node tests/test_config_files_ui.cjs
 python3 tests/test_check_text.py
 node tests/test_initial_language.cjs
+node tests/test_logger_ui.cjs
 ```
 
 ArduinoJson 7 headers must already be installed. If no path is supplied, the
@@ -43,3 +44,9 @@ environment. It checks clean generation, unchanged file timestamps, propagation
 of HTML/title edits, and stable, lossless gzip with a zero timestamp. It does
 not prove incremental firmware builds; verify those with two consecutive
 PlatformIO builds using this local library.
+
+The live-logger UI test executes the shared browser code with a small DOM and
+WebSocket harness. It covers visibility and reconnect, request pacing/retries,
+stale replies, incremental batches, clear, text-safe rendering, both sort
+orders, the row limit, bottom following and a surviving scroll anchor. It does
+not test real browser geometry, ESP scheduling or network congestion.

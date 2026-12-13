@@ -174,3 +174,24 @@ new configuration, or restart before saving their old in-memory configuration.
 The Jarolift and Buderus integrations restart after this callback.
 
 See [Host checks](tests/README.md) for software checks and hardware-test limits.
+
+### Live logger (opt-in)
+
+Add `data-log-live` to the logger tab containing `p10_log_output`, and mark the
+`p10_log_refresh_btn` button `data-ui-local`. The shared UI requests entries only
+while that tab and browser document are visible, and reloads after reconnect.
+Existing logger pages without the attribute keep their previous behavior.
+
+The application owns the ring buffer and calls `wsNotifyLogChanged(revision,
+order)` from its loop. Increment the revision on append **and clear**; order 1
+means newest first. The notification contains no log text. Handle `logger_read`
+through `setCallbackWebElementClient`, queue it onto the application loop and
+reply with `wsSendClient`. Do not log these read requests themselves at DEBUG.
+The request value is JSON `{request, cursor}` (null cursor requests a reload).
+Reply with type `loggerEntries`, the echoed `request`, next `cursor`, `reset`,
+`more`, `order`, buffer `limit` and an `entries` array in chronological order.
+Use small batches; the browser requests the next batch after receiving each one.
+If the cursor predates the retained buffer or a clear, return `reset:true` and
+start at the oldest available entry. An unanswered request is retried after two
+seconds; hidden pages send no requests. Limitations: rows overwritten by the
+ring buffer cannot retain their scroll anchor.

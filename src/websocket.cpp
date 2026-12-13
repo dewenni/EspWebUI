@@ -23,6 +23,19 @@ bool EspWebUI::wsSendClient(uint32_t clientId, JsonDocument &jsonDoc) {
   return client->text(buffer);
 }
 
+void EspWebUI::wsNotifyLogChanged(uint32_t revision, uint8_t order) {
+  if (!ws.count()) return;
+  if (logNoticeSent && revision == lastLogRevision && order == lastLogOrder) return;
+  JsonDocument notice;
+  notice["type"] = "loggerChanged";
+  notice["revision"] = revision;
+  notice["order"] = order;
+  sendWs(notice);
+  lastLogRevision = revision;
+  lastLogOrder = order;
+  logNoticeSent = true;
+}
+
 void EspWebUI::wsSendHeartbeat() {
   ws.cleanupClients(WEBUI_MAX_WS_CLIENT);
   if (ws.count()) {

@@ -89,6 +89,8 @@ public:
   // check JSON-Buffer
   bool dataInJsonBuffer() { return jsonDataToSend; }
 
+  // Call from the application loop; revision must also change when clearing logs.
+  void wsNotifyLogChanged(uint32_t revision, uint8_t order);
   void wsSendHeartbeat();
   // Application-specific, request-paced replies to a single connected client.
   bool wsSendClient(uint32_t clientId, JsonDocument &jsonDoc);
@@ -170,6 +172,9 @@ private:
   String getLastModifiedDate();
   bool jsonDataToSend = false;
 
+  bool logNoticeSent = false;
+  uint32_t lastLogRevision = 0;
+  uint8_t lastLogOrder = 0;
   void sendWs(JsonDocument &jsonDoc);
 
   void sendGzipChunkedResponse(AsyncWebServerRequest *request, const uint8_t *content, size_t contentLength, const char *contentType, bool checkAuth,

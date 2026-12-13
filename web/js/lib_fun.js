@@ -347,6 +347,33 @@ function showElementClass(data) {
   });
 }
 
+function createLogLine(entry) {
+  // extract log level from entry
+  const match = entry.match(/]\s*([IDWE])\s/);
+  const level = match ? match[1] : "I";
+
+  let cssClass;
+  switch (level) {
+    case "D":
+      cssClass = "log-debug";
+      break;
+    case "W":
+      cssClass = "log-warning";
+      break;
+    case "E":
+      cssClass = "log-error";
+      break;
+    default:
+      cssClass = "log-info";
+  }
+
+  // create a new log line
+  const line = document.createElement("div");
+  line.textContent = entry;
+  line.classList.add(cssClass);
+  return line;
+}
+
 // add log message
 function logger(data) {
   const logOutput = document.getElementById("p10_log_output");
@@ -356,29 +383,7 @@ function logger(data) {
     logOutput.textContent = "";
 
     data.entry.forEach(function (entry) {
-      // extract log level from entry
-      const match = entry.match(/]\s*([IDWE])\s/);
-      const level = match ? match[1] : "I";
-
-      let cssClass;
-      switch (level) {
-        case "D":
-          cssClass = "log-debug";
-          break;
-        case "W":
-          cssClass = "log-warning";
-          break;
-        case "E":
-          cssClass = "log-error";
-          break;
-        default:
-          cssClass = "log-info";
-      }
-
-      // create a new log line
-      const line = document.createElement("div");
-      line.textContent = entry;
-      line.classList.add(cssClass);
+      const line = createLogLine(entry);
       logOutput.appendChild(line);
     });
   } else if (data.cmd === "clr_log") {
