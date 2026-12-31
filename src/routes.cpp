@@ -113,11 +113,11 @@ void EspWebUI::setupRoutes() {
   });
 
   server.on("/lib.js", HTTP_GET, [this](AsyncWebServerRequest *request) {
-    sendGzipChunkedResponse(request, gzip_lib_js, gzip_lib_js_size, "text/js", false, WEBUI_CHUNK_SIZE);
+    sendGzipChunkedResponse(request, gzip_lib_js, gzip_lib_js_size, "text/javascript", false, WEBUI_CHUNK_SIZE);
   });
 
   server.on("/user.js", HTTP_GET, [this](AsyncWebServerRequest *request) {
-    sendGzipChunkedResponse(request, gzip_user_js, gzip_user_js_size, "text/js", false, WEBUI_CHUNK_SIZE);
+    sendGzipChunkedResponse(request, gzip_user_js, gzip_user_js_size, "text/javascript", false, WEBUI_CHUNK_SIZE);
   });
 
   server.on("/gzip_ntp", HTTP_GET, [this](AsyncWebServerRequest *request) {
