@@ -1,14 +1,9 @@
-# v0.0.17
+# v0.0.18
 
-## Highlights
+## Reverse proxy support
 
-- Live logger updates while the logger page is visible, without reloading the page or periodic polling.
-- Fetch only missing entries in small, request-paced batches over the existing WebSocket connection.
-- Preserve the reading position in the WebUI content area and follow new entries when already at the bottom.
+EspWebUI now serves `/lib.js` and `/user.js` as `text/javascript`. This fixes a problem that prevented browsers from running both scripts behind reverse proxies that set `X-Content-Type-Options: nosniff`. [Issue #4](https://github.com/dewenni/EspWebUI/issues/4) · [PR #5](https://github.com/dewenni/EspWebUI/pull/5)
 
-## Improvements and checks
+## After updating
 
-- Reload the log after reconnecting, returning to the browser tab or restoring a page from browser history.
-- Handle buffer resets, both sort orders, retained-row limits, delayed replies and unanswered requests.
-- Keep existing logger pages compatible; applications opt in with `data-log-live` and provide their own log buffer.
-- Add shared frontend regression checks and document the application integration.
+If the WebUI still fails to load behind a reverse proxy after the firmware update, reload the page once without using the cache or clear your browser’s cache for this site.
